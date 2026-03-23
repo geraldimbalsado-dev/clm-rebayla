@@ -1,0 +1,11 @@
+export { HeroSection } from "./HeroSection";
+export { TrustStrip } from "./TrustStrip";
+export { OFWSection } from "./OFWSection";
+export { WhyCasaMira } from "./WhyCasaMira";
+export { QualifyTeaser } from "./QualifyTeaser";
+export { FeaturedProjects } from "./FeaturedProjects";
+export { FinancingClarity } from "./FinancingClarity";
+export { TestimonialsSection } from "./TestimonialsSection";
+export { FinalCTA } from "./FinalCTA";
+export { FloatingCTA } from "./FloatingCTA";
+export { AgentSection } from "./AgentSection";
