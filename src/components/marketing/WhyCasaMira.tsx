@@ -1,4 +1,5 @@
 import { WHY_CASA_MIRA } from "@/content/copy";
+import { AnimatedStat } from "./AnimatedStat";
 
 export function WhyCasaMira() {
   return (
@@ -15,7 +16,7 @@ export function WhyCasaMira() {
               key={vp.stat}
               className="rounded-2xl border border-border bg-card p-6 text-center"
             >
-              <p className="text-4xl font-bold text-accent">{vp.stat}</p>
+              <AnimatedStat stat={vp.stat} className="text-4xl font-bold text-accent" />
               <p className="mt-1 text-sm font-semibold text-foreground">{vp.label}</p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{vp.description}</p>
             </div>

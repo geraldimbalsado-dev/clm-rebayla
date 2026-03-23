@@ -13,7 +13,9 @@ const NEON_TRANSITION_TEXT = { duration: 2.0, ease: "easeInOut" } as const;
 const NEON_TRANSITION_BTN  = { duration: 1.2, ease: "easeInOut" } as const;
 const NEON_BOX_ORANGE = "0 0 20px rgba(224,112,32,0.8), 0 0 40px rgba(224,112,32,0.35)";
 
-
+const NAVBAR_H = 64;
+const DARK_SECTION_OFFSET = 20; // compensates for rounded corners / visual border
+const DARK_SECTION_IDS = ["qualify-teaser", "agent-card"];
 
 const NAV_LINKS = [
   { href: "/properties", label: "Properties" },
@@ -27,16 +29,13 @@ export function Navbar() {
   const [onDarkSection, setOnDarkSection] = useState(false);
 
   useEffect(() => {
-    const NAVBAR_H = 64;
-    const OFFSET = 20; // compensates for rounded corners / visual border
     const handleScroll = () => {
       setScrolled(window.scrollY > window.innerHeight * 0.7);
-      const darkSectionIds = ["qualify-teaser", "agent-card"];
-      const isOverDark = darkSectionIds.some((id) => {
+      const isOverDark = DARK_SECTION_IDS.some((id) => {
         const el = document.getElementById(id);
         if (!el) return false;
         const rect = el.getBoundingClientRect();
-        return rect.top <= NAVBAR_H - OFFSET && rect.bottom > NAVBAR_H;
+        return rect.top <= NAVBAR_H - DARK_SECTION_OFFSET && rect.bottom > NAVBAR_H;
       });
       setOnDarkSection(isOverDark);
     };
